@@ -417,3 +417,104 @@
         setupStepKeys();
     }
 })();
+
+// ============================================================================
+// Cookie consent. The inline tag in each page's <head> denies ad cookies by
+// default; this asks the visitor and passes the answer on to Google.
+// ============================================================================
+(function () {
+    'use strict';
+
+    var CONSENT_KEY = 'osi:ad-consent'; // 'granted' | 'denied'
+    var banner = null;
+    var opener = null;
+
+    function readChoice() {
+        try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+    }
+
+    // Google's ad cookies (_gcl_*) can sit on the host or any parent domain.
+    function clearAdCookies() {
+        var parts = location.hostname.split('.');
+        document.cookie.split(';').forEach(function (pair) {
+            var name = pair.split('=')[0].trim();
+            if (name.indexOf('_gcl') !== 0) return;
+            var expire = name + '=; Max-Age=0; path=/';
+            document.cookie = expire;
+            for (var i = 0; i < parts.length; i++) {
+                document.cookie = expire + '; domain=' + parts.slice(i).join('.');
+            }
+        });
+    }
+
+    function choose(value) {
+        try { localStorage.setItem(CONSENT_KEY, value); } catch (e) { /* asked again next page */ }
+        if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', { ad_storage: value, ad_user_data: value });
+        }
+        if (value === 'denied') clearAdCookies();
+        closeBanner();
+    }
+
+    function closeBanner() {
+        if (!banner) return;
+        banner.remove();
+        banner = null;
+        document.body.style.paddingBottom = '';
+        if (opener) opener.focus();
+        opener = null;
+    }
+
+    function makeButton(label, value) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.addEventListener('click', function () { choose(value); });
+        return button;
+    }
+
+    function openBanner() {
+        if (banner) return;
+        banner = document.createElement('section');
+        banner.className = 'cookie-banner';
+        banner.setAttribute('aria-label', 'Cookie choices');
+
+        var text = document.createElement('p');
+        text.textContent = 'Can this site use Google advertising cookies? They show whether its ads bring people here. Everything works the same if you say no. ';
+        var link = document.createElement('a');
+        link.href = '/privacy.html';
+        link.textContent = 'Privacy and cookies';
+        text.appendChild(link);
+
+        var actions = document.createElement('div');
+        actions.className = 'cookie-actions';
+        actions.appendChild(makeButton('Reject', 'denied'));
+        actions.appendChild(makeButton('Accept', 'granted'));
+
+        banner.appendChild(text);
+        banner.appendChild(actions);
+        var skip = document.querySelector('.skip-link');
+        document.body.insertBefore(banner, skip ? skip.nextSibling : document.body.firstChild);
+        // Leave room so the banner never hides the end of the page.
+        document.body.style.paddingBottom = (banner.offsetHeight + 30) + 'px';
+    }
+
+    function init() {
+        document.querySelectorAll('[data-cookie-settings]').forEach(function (button) {
+            button.hidden = false;
+            button.addEventListener('click', function () {
+                openBanner();
+                opener = button;
+                banner.querySelector('button').focus();
+            });
+        });
+        var choice = readChoice();
+        if (choice !== 'granted' && choice !== 'denied') openBanner();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();

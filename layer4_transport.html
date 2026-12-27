@@ -27,8 +27,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate icon" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css?v=20261112">
-    <script src="main.js?v=20261112" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261227">
+    <script src="main.js?v=20261227" defer></script>
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -358,14 +358,21 @@
         body.dark-mode .layer4-explanation,body.dark-mode .content-box,body.dark-mode .protocol-info,body.dark-mode .example-box,body.dark-mode .interactive-demo{background:rgba(0,0,0,0.5);}
     </style>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18660524289"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      /* No ad cookies unless the visitor has accepted them (banner: main.js). */
+      (function () {
+        var ads = 'denied';
+        try { if (localStorage.getItem('osi:ad-consent') === 'granted') ads = 'granted'; } catch (e) {}
+        gtag('consent', 'default', { ad_storage: ads, ad_user_data: ads, ad_personalization: 'denied', analytics_storage: 'denied' });
+        gtag('set', 'ads_data_redaction', true);
+      })();
       gtag('js', new Date());
 
       gtag('config', 'AW-18660524289');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18660524289"></script>
 </head>
 <body data-page-id="layer4">
     <script>/* Apply the saved theme before first paint so dark-mode users don't see a light flash; main.js takes over after. */(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}var d=t==='dark'||(t!=='light'&&!!window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.body.classList.add('dark-mode');else if(t==='light')document.body.classList.add('light-mode');})();</script>
@@ -1224,6 +1231,7 @@ Client 192.168.1.100:54321 → Server 192.168.1.50:80
     <footer class="site-footer">
         <p>Created by Alex for educational purposes ONLY. Please contact me at <a href="mailto:alex@slash-root.com">alex@slash-root.com</a> should you spot any errors or wish to query anything.</p>
         <p class="support-text">If you find this resource helpful, please consider <a href="https://buy.stripe.com/fZueVd5wY4ET99m2C6cZa02" target="_blank" rel="noopener noreferrer">supporting the project</a>.</p>
+        <p><a href="privacy.html">Privacy and cookies</a> · <button type="button" class="cookie-settings" data-cookie-settings hidden>Cookie settings</button></p>
     </footer>
 </body>
 </html>

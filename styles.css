@@ -1330,3 +1330,57 @@ details[open] > summary {
         font-size: 14px;
     }
 }
+
+/* ===== Cookie consent ===== */
+.cookie-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1500;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 24px;
+    padding: 16px 20px;
+    background: #1b2733;
+    color: #ffffff;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.cookie-banner p {
+    flex: 1 1 300px;
+    max-width: 720px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.cookie-banner a { color: #ffd75e; }
+
+.cookie-actions { display: flex; gap: 12px; }
+
+/* Accept and Reject look identical on purpose: neither is the nudged choice. */
+.cookie-actions button {
+    min-width: 110px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 25px;
+    background: #ffffff;
+    color: #1b2733;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cookie-actions button:hover { background: #dfe7ee; }
+
+.cookie-settings {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}

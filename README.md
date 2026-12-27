@@ -14,6 +14,7 @@ A website I created to assist me in teaching the OSI 7 Layer model to my student
 | `packet-journey.html` | Step-through of one HTTPS request down all seven layers, across routers and back up |
 | `tcp-ip-vs-osi.html` | Side-by-side comparison with the four-layer TCP/IP model |
 | `glossary.html` | ~145 networking terms, filterable, deep-linkable, with a flashcard mode |
+| `privacy.html` | Privacy and cookies page |
 | `404.html` | Not-found page (S3 error document) |
 
 Shared assets: `styles.css`, `main.js`, `subnet-tool.js` (Layer 3 only), `favicon.svg`, `og-image.svg` / `og-image.png`,
@@ -45,6 +46,10 @@ from the S3 sync — it ships to GitHub but never to the live site.
   options as `.quiz-options button[data-option="N"]`.
 - **Progress** is stored in `localStorage` under `osi:progress` (and known
   flashcards under `osi:flashcards-known`) and never leaves the browser.
+- **Google Ads tag and consent.** Every page's `<head>` carries the tag, with ad
+  cookies denied by default. The banner in `main.js` stores the visitor's answer
+  under `osi:ad-consent`. Copy the whole block into any new page, plus the footer
+  privacy links. Keep `privacy.html` in step with what the site actually does.
 - **Copy buttons** appear on any element carrying a `data-copy` attribute; an
   empty value means "copy my own text content".
 
