@@ -480,7 +480,7 @@
         banner.setAttribute('aria-label', 'Cookie choices');
 
         var text = document.createElement('p');
-        text.textContent = 'Can this site use Google advertising cookies? They show whether its ads bring people here. Everything works the same if you say no. ';
+        text.textContent = 'We advertise this site on Google. Can we use cookies to see if those ads are working? The site works the same either way. ';
         var link = document.createElement('a');
         link.href = '/privacy.html';
         link.textContent = 'Privacy and cookies';
