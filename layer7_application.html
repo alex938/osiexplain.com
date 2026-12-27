@@ -472,6 +472,15 @@
         body.dark-mode .container{background:rgba(0,0,0,0.4);}
         body.dark-mode .content-box,body.dark-mode .protocols-list,body.dark-mode .example-box,body.dark-mode .real-world,body.dark-mode .user-experience,body.dark-mode .interactive-demo{background:rgba(0,0,0,0.5);}
     </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18660524289"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-18660524289');
+    </script>
 </head>
 <body data-page-id="layer7">
     <script>/* Apply the saved theme before first paint so dark-mode users don't see a light flash; main.js takes over after. */(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}var d=t==='dark'||(t!=='light'&&!!window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.body.classList.add('dark-mode');else if(t==='light')document.body.classList.add('light-mode');})();</script>
