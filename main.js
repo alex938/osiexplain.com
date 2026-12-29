@@ -433,8 +433,14 @@
         try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
     }
 
-    // Google's ad cookies (_gcl_*) can sit on the host or any parent domain.
-    function clearAdCookies() {
+    // Google's ad cookies (_gcl_*) can sit on the host or any parent domain, and
+    // its tag keeps a copy of the ad click ID in localStorage (_gcl_ls).
+    function clearAdData() {
+        try {
+            Object.keys(localStorage).forEach(function (key) {
+                if (key.indexOf('_gcl') === 0) localStorage.removeItem(key);
+            });
+        } catch (e) { /* storage blocked: nothing saved */ }
         var parts = location.hostname.split('.');
         document.cookie.split(';').forEach(function (pair) {
             var name = pair.split('=')[0].trim();
@@ -452,7 +458,7 @@
         if (typeof window.gtag === 'function') {
             window.gtag('consent', 'update', { ad_storage: value, ad_user_data: value });
         }
-        if (value === 'denied') clearAdCookies();
+        if (value === 'denied') clearAdData();
         closeBanner();
     }
 
@@ -509,6 +515,7 @@
             });
         });
         var choice = readChoice();
+        if (choice === 'denied') clearAdData();
         if (choice !== 'granted' && choice !== 'denied') openBanner();
     }
 
